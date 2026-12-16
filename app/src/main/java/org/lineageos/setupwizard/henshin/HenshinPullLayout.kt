@@ -143,7 +143,7 @@ class HenshinPullLayout(context: Context, attrs: AttributeSet? = null) :
     private companion object {
         /** How much of the height the finger travels for the whole way. */
         const val REACH = .5f
-        const val COMMIT = .34f
+        const val COMMIT = .25f
         const val SETTLE = 130f
     }
 }
