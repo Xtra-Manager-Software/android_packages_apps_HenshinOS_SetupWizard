@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.setupwizard.overlay.color">
+
+    <application android:hasCode="false" />
+
+    <!-- Over the overlay that is generated from vendor/lineage, which sets the same. -->
+    <overlay
+        android:isStatic="true"
+        android:priority="600"
+        android:targetPackage="android" />
+</manifest>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <dimen name="henshin_side">20dp</dimen>
+    <dimen name="henshin_bar_height">74dp</dimen>
+    <dimen name="henshin_mark_width">92dp</dimen>
+    <dimen name="henshin_mark_height">51dp</dimen>
+    <dimen name="henshin_mark_top">8dp</dimen>
+
+    <!-- The pages draw their own ground and color everything on it themselves. -->
+    <style name="Theme.Setup.Henshin" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/henshin_ground</item>
+        <item name="android:windowSplashScreenBackground">@color/henshin_ground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+
+    <style name="Theme.Setup.Henshin.Night" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/henshin_night</item>
+        <item name="android:windowSplashScreenBackground">@color/henshin_night</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+
+    <!-- The same as in HenshinPalette. -->
+    <color name="henshin_night">#06070A</color>
+    <color name="henshin_ground">#F4F7FC</color>
+
+    <string name="henshin_welcome_title">Welcome to HenshinOS</string>
+    <string name="henshin_hello">Hello</string>
+    <string name="henshin_lift_hint">Swipe up to begin</string>
+    <string name="henshin_back">Back</string>
+    <plurals name="henshin_qr_taps">
+        <item quantity="one">%d more tap to set up a work device with a QR code</item>
+        <item quantity="other">%d more taps to set up a work device with a QR code</item>
+    </plurals>
+
+    <string name="henshin_appearance_title">Day or night</string>
+    <string name="henshin_appearance_summary">Drag the light along the orbit. Everything can be changed later in Settings.</string>
+    <string name="henshin_mode_black">Pure black</string>
+    <string name="henshin_mode_dark">Dark</string>
+    <string name="henshin_mode_light">Light</string>
+    <string name="henshin_text_size">Text size</string>
+    <string name="henshin_size_letter" translatable="false">A</string>
+    <string name="henshin_sample_title">Good morning</string>
+    <string name="henshin_sample_text">This is how texts look in your apps. Make them as large as you like.</string>
+</resources>

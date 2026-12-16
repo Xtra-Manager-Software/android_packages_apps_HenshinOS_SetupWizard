@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="henshin_welcome_title">Selamat datang di HenshinOS</string>
+    <string name="henshin_hello">Halo</string>
+    <string name="henshin_lift_hint">Geser ke atas untuk mulai</string>
+    <string name="henshin_back">Kembali</string>
+    <plurals name="henshin_qr_taps">
+        <item quantity="other">Ketuk %d kali lagi untuk menyiapkan perangkat kantor dengan kode QR</item>
+    </plurals>
+
+    <string name="henshin_appearance_title">Siang atau malam</string>
+    <string name="henshin_appearance_summary">Geser cahaya di sepanjang orbit. Semuanya bisa diubah lagi di Setelan.</string>
+    <string name="henshin_mode_black">Hitam pekat</string>
+    <string name="henshin_mode_dark">Gelap</string>
+    <string name="henshin_mode_light">Terang</string>
+    <string name="henshin_text_size">Ukuran teks</string>
+    <string name="henshin_sample_title">Selamat pagi</string>
+    <string name="henshin_sample_text">Beginilah tampilan teks di aplikasi Anda. Besarkan sampai nyaman dibaca.</string>
+</resources>

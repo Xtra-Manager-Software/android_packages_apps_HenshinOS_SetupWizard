@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!--
+         The colors of the system until the setup is done: hardware color, style and seed. After
+         that they follow the wallpaper, see SetupWizardUtils.restoreWallpaperColorSource.
+    -->
+    <string-array name="theming_defaults" translatable="false">
+        <item>*|TONAL_SPOT|#2F86F6</item>
+    </string-array>
+</resources>

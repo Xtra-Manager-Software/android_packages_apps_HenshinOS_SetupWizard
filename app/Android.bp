@@ -18,12 +18,15 @@ android_app {
 
     overrides: ["Provision"],
 
+    required: ["HenshinSetupColorOverlay"],
+
     optimize: {
         proguard_flags_files: ["proguard.flags"],
     },
 
     static_libs: [
         "androidx.activity_activity",
+        "androidx.dynamicanimation_dynamicanimation",
         "androidx.leanback_leanback",
         "SettingsLib",
         "setupcompat",
