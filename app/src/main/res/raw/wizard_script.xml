@@ -208,6 +208,16 @@
             wizard:action="quick_start_flow"
             wizard:name="quick_start"
             wizard:resultCode="101" />
+        <result wizard:action="henshin_network" />
+    </WizardAction>
+    <!-- The page of Google for the same goes on by itself when there is a connection. -->
+    <WizardAction
+        id="henshin_network"
+        wizard:uri="intent:#Intent;package=org.lineageos.setupwizard;action=org.lineageos.setupwizard.HENSHIN_NETWORK;end">
+        <result
+            wizard:action="no_network_flow"
+            wizard:name="skip"
+            wizard:resultCode="1" />
         <result wizard:action="connect_and_update" />
     </WizardAction>
     <WizardAction

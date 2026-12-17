@@ -40,6 +40,7 @@ class HenshinButton(context: Context, attrs: AttributeSet? = null) : Button(cont
     private val density = resources.displayMetrics.density
     private val box = RectF()
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val plain = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rim =
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
@@ -54,6 +55,7 @@ class HenshinButton(context: Context, attrs: AttributeSet? = null) : Button(cont
     private val shift = Matrix()
     private var run = 1f
     private var runner: ValueAnimator? = null
+    private var calm: HenshinPalette? = null
 
     init {
         background = null
@@ -70,12 +72,19 @@ class HenshinButton(context: Context, attrs: AttributeSet? = null) : Button(cont
         useWideFont(weight = 640, width = 108)
     }
 
+    /** With a palette it is only an outline, for a way that is there but not the usual one. */
+    internal fun calm(palette: HenshinPalette?) {
+        calm = palette
+        setTextColor(palette?.ink ?: 0xFFFFFFFF.toInt())
+        invalidate()
+    }
+
     override fun setPressed(pressed: Boolean) {
         val changed = pressed != isPressed
         super.setPressed(pressed)
         if (!changed) return
         sink(pressed)
-        if (pressed) spark()
+        if (pressed && calm == null) spark()
     }
 
     override fun setEnabled(enabled: Boolean) {
@@ -135,6 +144,18 @@ class HenshinButton(context: Context, attrs: AttributeSet? = null) : Button(cont
     override fun onDraw(canvas: Canvas) {
         val radius = minOf(height / 2f, 30 * density)
         box.set(0f, 0f, width.toFloat(), height.toFloat())
+        calm?.let {
+            plain.style = Paint.Style.FILL
+            plain.color = it.card
+            canvas.drawRoundRect(box, radius, radius, plain)
+            box.inset(density / 2, density / 2)
+            plain.style = Paint.Style.STROKE
+            plain.strokeWidth = if (isFocused) 2 * density else density
+            plain.color = if (isFocused) it.accent else it.line
+            canvas.drawRoundRect(box, radius, radius, plain)
+            super.onDraw(canvas)
+            return
+        }
         canvas.drawRoundRect(box, radius, radius, fill)
         val half = rim.strokeWidth / 2
         box.inset(half, half)

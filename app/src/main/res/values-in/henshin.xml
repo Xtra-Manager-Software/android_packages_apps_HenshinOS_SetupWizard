@@ -82,4 +82,31 @@
     <string name="henshin_finish_hint">Sentuh dan tahan di mana saja</string>
     <string name="henshin_finish_enter">Langsung masuk</string>
     <string name="henshin_arrived">Selamat datang</string>
+    <string name="henshin_wifi_title">Sambungkan ke Wi-Fi</string>
+    <string name="henshin_wifi_summary">Setiap cahaya adalah jaringan. Yang kuat berada di dekat ponsel Anda.</string>
+    <string name="henshin_wifi_waking">Menyalakan Wi-Fi…</string>
+    <string name="henshin_wifi_looking">Mencari jaringan…</string>
+    <plurals name="henshin_wifi_found">
+        <item quantity="other">%d jaringan di sekitar Anda</item>
+    </plurals>
+    <string name="henshin_wifi_joining">Menyambungkan ke %s…</string>
+    <string name="henshin_wifi_joined">Tersambung ke %s</string>
+    <string name="henshin_wifi_failed">Tidak bisa tersambung ke %s</string>
+    <string name="henshin_wifi_connected">Tersambung</string>
+    <string name="henshin_wifi_connecting">Menyambungkan…</string>
+    <string name="henshin_wifi_saved">Tersimpan</string>
+    <string name="henshin_wifi_open">Terbuka, siapa pun bisa masuk</string>
+    <string name="henshin_wifi_locked">Dengan sandi</string>
+    <string name="henshin_wifi_office">Dengan akun, untuk kantor atau sekolah</string>
+    <string name="henshin_wifi_all">Semua jaringan</string>
+    <string name="henshin_wifi_other">Jaringan tersembunyi</string>
+    <string name="henshin_wifi_scan">Pindai kode QR</string>
+    <string name="henshin_wifi_mobile">Gunakan data seluler</string>
+    <string name="henshin_wifi_offline">Tanpa internet, akun dan pembaruan bisa ditambahkan nanti di Setelan.</string>
+    <string name="henshin_wifi_skip">Lanjut tanpa internet</string>
+    <string name="henshin_wifi_name">Nama jaringan</string>
+    <string name="henshin_wifi_password">Sandi</string>
+    <string name="henshin_wifi_reveal">Tampilkan sandi</string>
+    <string name="henshin_wifi_join">Sambungkan</string>
+    <string name="henshin_wifi_wrong">Sandinya belum tepat. Coba lagi.</string>
 </resources>

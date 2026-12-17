@@ -19,6 +19,7 @@ internal object HenshinPreview {
         listOf(
             HenshinWelcomeActivity::class.java,
             HenshinLocaleActivity::class.java,
+            HenshinNetworkActivity::class.java,
             HenshinPaceActivity::class.java,
             HenshinAppearanceActivity::class.java,
             HenshinStyleActivity::class.java,

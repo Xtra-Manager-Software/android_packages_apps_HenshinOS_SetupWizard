@@ -33,6 +33,7 @@ android_app {
         "setupdesign",
         "setupdesign-lottie-animation-view",
         "SystemUISharedLib",
+        "WifiTrackerLib",
         "zxing-core",
         "org.lineageos.platform.internal",
     ],

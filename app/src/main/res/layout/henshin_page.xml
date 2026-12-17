@@ -46,10 +46,8 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:clipToPadding="false"
             android:fadingEdgeLength="20dp"
             android:fillViewport="true"
-            android:paddingBottom="12dp"
             android:requiresFadingEdge="vertical"
             android:scrollbars="none">
 
@@ -58,7 +56,8 @@
                 android:layout_height="wrap_content"
                 android:clipChildren="false"
                 android:orientation="vertical"
-                android:paddingHorizontal="@dimen/henshin_side">
+                android:paddingHorizontal="@dimen/henshin_side"
+                android:paddingBottom="12dp">
 
                 <TextView
                     android:id="@+id/henshin_title"

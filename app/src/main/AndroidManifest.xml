@@ -345,6 +345,20 @@
         </activity>
 
         <activity
+            android:name=".henshin.HenshinNetworkActivity"
+            android:label="@string/henshin_wifi_title"
+            android:theme="@style/Theme.Setup.Henshin"
+            android:configChanges="mcc|mnc|uiMode|fontScale|assetsPaths"
+            android:immersive="true"
+            android:exported="true"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="org.lineageos.setupwizard.HENSHIN_NETWORK" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name=".henshin.HenshinPaceActivity"
             android:label="@string/henshin_pace_title"
             android:theme="@style/Theme.Setup.Henshin"

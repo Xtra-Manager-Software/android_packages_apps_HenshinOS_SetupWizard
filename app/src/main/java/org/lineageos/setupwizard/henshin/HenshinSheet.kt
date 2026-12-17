@@ -16,6 +16,7 @@ import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Shader
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.util.AttributeSet
@@ -45,38 +46,27 @@ import java.text.Normalizer
 import org.lineageos.setupwizard.R
 
 /**
- * A long list with a search. It rises over the page like the rim of another planet, and goes down
- * again when its head is pulled, after a choice, or with back.
+ * Something that rises over a page like the rim of another planet, and goes down again when its
+ * head is pulled, or with back. The layout has the views of henshin_sheet.xml that are used here.
  */
-internal class HenshinSheet(
+internal abstract class HenshinRiseDialog(
     context: Context,
-    private val palette: HenshinPalette,
+    protected val palette: HenshinPalette,
     private val title: CharSequence,
-    private val entries: List<Entry>,
-    private val chosen: String?,
-    private val onPick: (Entry) -> Unit,
+    private val contentId: Int,
 ) : Dialog(context, R.style.Theme_Setup_Henshin_Sheet) {
-    /** [terms] is what a search finds besides the two texts. */
-    class Entry(
-        val id: String,
-        val name: String,
-        val note: String?,
-        val section: CharSequence?,
-        terms: String = "",
-    ) {
-        val found = simple("$name ${note.orEmpty()} $terms")
-    }
-
     private val sheet by lazy { requireViewById<HenshinRiseLayout>(R.id.henshin_sheet) }
     private val scrim by lazy { requireViewById<View>(R.id.henshin_sheet_scrim) }
-    private val list by lazy { requireViewById<RecyclerView>(R.id.henshin_sheet_list) }
-    private val field by lazy { requireViewById<EditText>(R.id.henshin_sheet_search) }
-    private val adapter = Rows()
-    private var leaving = false
+
+    protected var leaving = false
+        private set
+
+    /** [bottom] is what the keyboard or the bar of the system covers. */
+    protected abstract fun onRoom(bottom: Int)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.henshin_sheet)
+        setContentView(contentId)
         setTitle(title)
         window?.apply {
             setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
@@ -99,30 +89,6 @@ internal class HenshinSheet(
             setTextColor(palette.ink)
             ViewCompat.setAccessibilityHeading(this, true)
         }
-        field.apply {
-            visibility = if (entries.size > FEW) View.VISIBLE else View.GONE
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-            setTextColor(palette.ink)
-            setHintTextColor(palette.inkSoft)
-            compoundDrawableTintList = ColorStateList.valueOf(palette.inkSoft)
-            background =
-                GradientDrawable().apply {
-                    cornerRadius = 26 * resources.displayMetrics.density
-                    setColor(palette.track)
-                }
-            doAfterTextChanged { adapter.filter(it?.toString().orEmpty()) }
-        }
-        list.layoutManager = LinearLayoutManager(context)
-        list.adapter = adapter
-        list.itemAnimator = null
-        adapter.filter("")
-        adapter.position(chosen)?.let { row ->
-            (list.layoutManager as LinearLayoutManager).scrollToPositionWithOffset(
-                row,
-                (96 * list.resources.displayMetrics.density).toInt(),
-            )
-        }
-
         ViewCompat.setOnApplyWindowInsetsListener(requireViewById(R.id.henshin_sheet_root)) { _, all
             ->
             val bars =
@@ -139,17 +105,34 @@ internal class HenshinSheet(
                                 sheet.resources.displayMetrics.density)
                             .toInt()
             }
-            list.updatePadding(
-                bottom =
-                    maxOf(bars.bottom, keyboard.bottom) +
-                        (16 * list.resources.displayMetrics.density).toInt()
-            )
+            onRoom(maxOf(bars.bottom, keyboard.bottom))
             WindowInsetsCompat.CONSUMED
         }
         scrim.setOnClickListener { leave() }
         followFinger(requireViewById(R.id.henshin_sheet_head))
         sheet.doOnLayout { enter() }
     }
+
+    protected fun field(view: EditText) =
+        view.apply {
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            setTextColor(palette.ink)
+            setHintTextColor(palette.inkSoft)
+            compoundDrawableTintList = ColorStateList.valueOf(palette.inkSoft)
+            highlightColor = palette.accentSoft
+            // Drawables of the theme, which has another color.
+            textCursorDrawable?.mutate()?.let { textCursorDrawable = it.tinted() }
+            textSelectHandle?.mutate()?.let { setTextSelectHandle(it.tinted()) }
+            textSelectHandleLeft?.mutate()?.let { setTextSelectHandleLeft(it.tinted()) }
+            textSelectHandleRight?.mutate()?.let { setTextSelectHandleRight(it.tinted()) }
+            background =
+                GradientDrawable().apply {
+                    cornerRadius = 26 * resources.displayMetrics.density
+                    setColor(palette.track)
+                }
+        }
+
+    private fun Drawable.tinted() = apply { setTint(palette.accent) }
 
     private fun enter() {
         if (!ValueAnimator.areAnimatorsEnabled()) return
@@ -166,12 +149,12 @@ internal class HenshinSheet(
 
     @Deprecated("Deprecated in Java") override fun onBackPressed() = leave()
 
-    private fun leave() {
+    protected fun leave() {
         if (leaving) return
         leaving = true
         context
             .getSystemService(InputMethodManager::class.java)
-            ?.hideSoftInputFromWindow(field.windowToken, 0)
+            ?.hideSoftInputFromWindow(sheet.windowToken, 0)
         if (!ValueAnimator.areAnimatorsEnabled()) {
             dismiss()
             return
@@ -227,6 +210,52 @@ internal class HenshinSheet(
             true
         }
     }
+}
+
+/** A long list with a search. It goes after a choice. */
+internal class HenshinSheet(
+    context: Context,
+    palette: HenshinPalette,
+    title: CharSequence,
+    private val entries: List<Entry>,
+    private val chosen: String?,
+    private val onPick: (Entry) -> Unit,
+) : HenshinRiseDialog(context, palette, title, R.layout.henshin_sheet) {
+    /** [terms] is what a search finds besides the two texts. */
+    class Entry(
+        val id: String,
+        val name: String,
+        val note: String?,
+        val section: CharSequence?,
+        terms: String = "",
+    ) {
+        val found = simple("$name ${note.orEmpty()} $terms")
+    }
+
+    private val list by lazy { requireViewById<RecyclerView>(R.id.henshin_sheet_list) }
+    private val search by lazy { requireViewById<EditText>(R.id.henshin_sheet_search) }
+    private val adapter = Rows()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        field(search).apply {
+            visibility = if (entries.size > FEW) View.VISIBLE else View.GONE
+            doAfterTextChanged { adapter.filter(it?.toString().orEmpty()) }
+        }
+        list.layoutManager = LinearLayoutManager(context)
+        list.adapter = adapter
+        list.itemAnimator = null
+        adapter.filter("")
+        adapter.position(chosen)?.let { row ->
+            (list.layoutManager as LinearLayoutManager).scrollToPositionWithOffset(
+                row,
+                (96 * list.resources.displayMetrics.density).toInt(),
+            )
+        }
+    }
+
+    override fun onRoom(bottom: Int) =
+        list.updatePadding(bottom = bottom + (16 * list.resources.displayMetrics.density).toInt())
 
     private inner class Rows : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         /** Entries, and the sections before them. */

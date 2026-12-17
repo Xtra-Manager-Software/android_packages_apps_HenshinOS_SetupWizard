@@ -134,4 +134,33 @@
     <string name="henshin_finish_hint">Touch and hold anywhere</string>
     <string name="henshin_finish_enter">Go straight in</string>
     <string name="henshin_arrived">Welcome</string>
+    <string name="henshin_wifi_title">Connect to Wi-Fi</string>
+    <string name="henshin_wifi_summary">Each light is a network. The strong ones are close to your phone.</string>
+    <string name="henshin_wifi_waking">Turning on Wi-Fi…</string>
+    <string name="henshin_wifi_looking">Looking for networks…</string>
+    <plurals name="henshin_wifi_found">
+        <item quantity="one">%d network around you</item>
+        <item quantity="other">%d networks around you</item>
+    </plurals>
+    <!-- %s is the name of a network, here and in the next two -->
+    <string name="henshin_wifi_joining">Connecting to %s…</string>
+    <string name="henshin_wifi_joined">Connected to %s</string>
+    <string name="henshin_wifi_failed">Could not connect to %s</string>
+    <string name="henshin_wifi_connected">Connected</string>
+    <string name="henshin_wifi_connecting">Connecting…</string>
+    <string name="henshin_wifi_saved">Saved</string>
+    <string name="henshin_wifi_open">Open, anyone can join</string>
+    <string name="henshin_wifi_locked">With a password</string>
+    <string name="henshin_wifi_office">With an account, for work or school</string>
+    <string name="henshin_wifi_all">All networks</string>
+    <string name="henshin_wifi_other">Hidden network</string>
+    <string name="henshin_wifi_scan">Scan a QR code</string>
+    <string name="henshin_wifi_mobile">Use mobile data</string>
+    <string name="henshin_wifi_offline">Without the internet you can add your account and updates later in Settings.</string>
+    <string name="henshin_wifi_skip">Go on without the internet</string>
+    <string name="henshin_wifi_name">Name of the network</string>
+    <string name="henshin_wifi_password">Password</string>
+    <string name="henshin_wifi_reveal">Show the password</string>
+    <string name="henshin_wifi_join">Connect</string>
+    <string name="henshin_wifi_wrong">That password is not right. Try again.</string>
 </resources>

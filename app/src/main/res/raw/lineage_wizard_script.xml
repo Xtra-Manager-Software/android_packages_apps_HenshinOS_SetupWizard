@@ -30,7 +30,7 @@
 
     <WizardAction
         id="network_setup"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_NETWORK_SETUP;end">
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_NETWORK;end">
         <result wizard:action="sim_missing" />
     </WizardAction>
 

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/henshin_sheet_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/henshin_sheet_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#8C03050A"
+        android:importantForAccessibility="no"
+        android:soundEffectsEnabled="false" />
+
+    <org.lineageos.setupwizard.henshin.HenshinRiseLayout
+        android:id="@+id/henshin_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:soundEffectsEnabled="false">
+
+        <!-- As in henshin_sheet.xml. -->
+        <LinearLayout
+            android:id="@+id/henshin_sheet_head"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="44dp"
+            android:orientation="vertical"
+            android:paddingTop="12dp">
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/henshin_handle" />
+
+            <TextView
+                android:id="@+id/henshin_sheet_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:paddingHorizontal="48dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/henshin_wifi_form"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/henshin_side">
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/henshin_wifi_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:gravity="center_vertical"
+                        android:hint="@string/henshin_wifi_name"
+                        android:imeOptions="actionNext|flagNoExtractUi"
+                        android:importantForAutofill="no"
+                        android:inputType="textNoSuggestions"
+                        android:maxLines="1"
+                        android:minHeight="56dp"
+                        android:paddingHorizontal="20dp" />
+
+                    <EditText
+                        android:id="@+id/henshin_wifi_password"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:hint="@string/henshin_wifi_password"
+                        android:imeOptions="actionDone|flagNoExtractUi|flagNoPersonalizedLearning"
+                        android:importantForAutofill="no"
+                        android:inputType="textPassword"
+                        android:maxLines="1"
+                        android:minHeight="56dp"
+                        android:paddingHorizontal="20dp"
+                        android:textAlignment="viewStart" />
+
+                    <TextView
+                        android:id="@+id/henshin_wifi_note"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="8dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:minHeight="24dp" />
+
+                    <org.lineageos.setupwizard.henshin.HenshinCard
+                        android:id="@+id/henshin_wifi_card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp">
+
+                        <org.lineageos.setupwizard.henshin.HenshinRow
+                            android:id="@+id/henshin_wifi_reveal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </org.lineageos.setupwizard.henshin.HenshinCard>
+                </LinearLayout>
+            </ScrollView>
+
+            <org.lineageos.setupwizard.henshin.HenshinButton
+                android:id="@+id/henshin_wifi_join"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+    </org.lineageos.setupwizard.henshin.HenshinRiseLayout>
+</FrameLayout>

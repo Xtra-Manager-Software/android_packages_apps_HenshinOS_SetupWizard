@@ -68,6 +68,7 @@ class HenshinRow(context: Context, attrs: AttributeSet? = null) : LinearLayout(c
         CHOICE,
         SWITCH,
         LINK,
+        BUTTON,
     }
 
     private val density = resources.displayMetrics.density
@@ -157,6 +158,18 @@ class HenshinRow(context: Context, attrs: AttributeSet? = null) : LinearLayout(c
         check.visibility = VISIBLE
     }
 
+    /** Does something. What its end shows is up to the page. */
+    fun asButton() {
+        kind = Kind.BUTTON
+    }
+
+    /** In the color of what is chosen, without a check. */
+    var isMarked = false
+        set(marked) {
+            field = marked
+            color()
+        }
+
     fun asSwitch() {
         kind = Kind.SWITCH
         switch.visibility = VISIBLE
@@ -189,7 +202,9 @@ class HenshinRow(context: Context, attrs: AttributeSet? = null) : LinearLayout(c
     }
 
     private fun color() {
-        name.setTextColor(if (kind == Kind.CHOICE && check.isOn) palette.accent else palette.ink)
+        name.setTextColor(
+            if (isMarked || kind == Kind.CHOICE && check.isOn) palette.accent else palette.ink
+        )
         note.setTextColor(palette.inkSoft)
         value.setTextColor(palette.inkSoft)
         check.paint(palette)
@@ -208,7 +223,8 @@ class HenshinRow(context: Context, attrs: AttributeSet? = null) : LinearLayout(c
             Kind.PLAIN -> LinearLayout::class.java.name
             Kind.CHOICE -> RadioButton::class.java.name
             Kind.SWITCH -> Switch::class.java.name
-            Kind.LINK -> Button::class.java.name
+            Kind.LINK,
+            Kind.BUTTON -> Button::class.java.name
         }
 
     override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {

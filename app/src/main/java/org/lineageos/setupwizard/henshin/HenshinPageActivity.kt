@@ -55,7 +55,7 @@ abstract class HenshinPageActivity : BaseSetupWizardActivity() {
     private val sky by lazy { requireViewById<HenshinSkyView>(R.id.henshin_sky) }
     private val mark by lazy { requireViewById<HenshinMarkView>(R.id.henshin_mark) }
     private val back by lazy { requireViewById<ImageButton>(R.id.henshin_back) }
-    private val next by lazy { requireViewById<HenshinButton>(R.id.henshin_next) }
+    protected val next by lazy { requireViewById<HenshinButton>(R.id.henshin_next) }
     private val heading by lazy { requireViewById<TextView>(R.id.henshin_title) }
     private val summary by lazy { requireViewById<TextView>(R.id.henshin_summary) }
     protected val scroller: View by lazy { requireViewById(R.id.henshin_scroll) }

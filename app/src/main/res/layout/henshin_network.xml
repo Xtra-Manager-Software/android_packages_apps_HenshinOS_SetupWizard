@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/henshin_scene_frame"
+        android:layout_width="match_parent"
+        android:layout_height="186dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinSkyView
+            android:id="@+id/henshin_scene"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <org.lineageos.setupwizard.henshin.HenshinSignalView
+            android:id="@+id/henshin_signal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/henshin_wifi_state"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="12dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="2" />
+
+    <org.lineageos.setupwizard.henshin.HenshinCard
+        android:id="@+id/henshin_networks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_wifi_all"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </org.lineageos.setupwizard.henshin.HenshinCard>
+
+    <org.lineageos.setupwizard.henshin.HenshinCard
+        android:id="@+id/henshin_wifi_more"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_wifi_mobile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_wifi_scan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_wifi_hidden"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </org.lineageos.setupwizard.henshin.HenshinCard>
+
+    <TextView
+        android:id="@+id/henshin_wifi_offline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="10dp"
+        android:text="@string/henshin_wifi_offline" />
+</LinearLayout>
