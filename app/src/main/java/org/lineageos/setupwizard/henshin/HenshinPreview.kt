@@ -16,12 +16,23 @@ import org.lineageos.setupwizard.util.SetupWizardUtils
  */
 internal object HenshinPreview {
     private val pages =
-        listOf(HenshinWelcomeActivity::class.java, HenshinAppearanceActivity::class.java)
+        listOf(
+            HenshinWelcomeActivity::class.java,
+            HenshinLocaleActivity::class.java,
+            HenshinPaceActivity::class.java,
+            HenshinAppearanceActivity::class.java,
+            HenshinStyleActivity::class.java,
+            HenshinNavigationActivity::class.java,
+            HenshinFinishActivity::class.java,
+        )
 
-    /** False when a wizard runs, which then decides. */
-    fun next(activity: Activity): Boolean {
-        if (activity.intent.hasExtra(EXTRA_WIZARD_BUNDLE)) return false
-        val page = pages.getOrNull(pages.indexOfFirst { it.isInstance(activity) } + 1)
+    /** The phone belongs to somebody, so nothing is replaced that they could not get back. */
+    fun isActive(activity: Activity) = !activity.intent.hasExtra(EXTRA_WIZARD_BUNDLE)
+
+    /** False when a wizard runs, which then decides. [to] leaves out the pages before it. */
+    fun next(activity: Activity, to: Class<out Activity>? = null): Boolean {
+        if (!isActive(activity)) return false
+        val page = to ?: pages.getOrNull(pages.indexOfFirst { it.isInstance(activity) } + 1)
         if (page != null) {
             activity.startActivity(Intent(activity, page))
         } else {

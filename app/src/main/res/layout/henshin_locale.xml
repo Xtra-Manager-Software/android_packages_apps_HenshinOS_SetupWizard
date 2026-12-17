@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/henshin_scene_frame"
+        android:layout_width="match_parent"
+        android:layout_height="208dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinSkyView
+            android:id="@+id/henshin_scene"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <org.lineageos.setupwizard.henshin.HenshinGlobeView
+            android:id="@+id/henshin_globe"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- The row below says the same. -->
+        <TextView
+            android:id="@+id/henshin_place"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="16dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:maxLines="1" />
+    </FrameLayout>
+
+    <org.lineageos.setupwizard.henshin.HenshinCard
+        android:id="@+id/henshin_languages"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_all_languages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </org.lineageos.setupwizard.henshin.HenshinCard>
+
+    <org.lineageos.setupwizard.henshin.HenshinCard
+        android:id="@+id/henshin_region_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_region"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </org.lineageos.setupwizard.henshin.HenshinCard>
+</LinearLayout>

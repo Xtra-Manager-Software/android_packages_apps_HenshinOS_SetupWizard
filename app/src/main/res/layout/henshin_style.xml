@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/henshin_stage_frame"
+        android:layout_width="match_parent"
+        android:layout_height="324dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinStageLayout
+            android:id="@+id/henshin_stage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="30dp"
+                android:gravity="center_vertical"
+                android:minWidth="232dp"
+                android:minHeight="76dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="12dp">
+
+                <org.lineageos.setupwizard.henshin.HenshinMarkView
+                    android:id="@+id/henshin_pane_mark"
+                    android:layout_width="58dp"
+                    android:layout_height="32dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/henshin_pane_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:text="@string/henshin_pane_name" />
+
+                    <TextView
+                        android:id="@+id/henshin_pane_note"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1" />
+                </LinearLayout>
+            </LinearLayout>
+        </org.lineageos.setupwizard.henshin.HenshinStageLayout>
+
+        <TextView
+            android:id="@+id/henshin_sky_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="16dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:maxLines="1" />
+    </FrameLayout>
+
+    <RadioGroup
+        android:id="@+id/henshin_planets"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="8dp"
+        android:clipChildren="false"
+        android:contentDescription="@string/henshin_wallpaper"
+        android:orientation="horizontal" />
+
+    <LinearLayout
+        android:id="@+id/henshin_glass_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        android:paddingTop="14dp"
+        android:paddingBottom="6dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="true"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:id="@+id/henshin_glass_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/henshin_glass_label" />
+
+            <TextView
+                android:id="@+id/henshin_glass_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:id="@+id/henshin_glass_clear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:importantForAccessibility="no"
+                android:text="@string/henshin_glass_clear" />
+
+            <org.lineageos.setupwizard.henshin.HenshinSlider
+                android:id="@+id/henshin_glass"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:contentDescription="@string/henshin_glass_label" />
+
+            <TextView
+                android:id="@+id/henshin_glass_solid"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:importantForAccessibility="no"
+                android:text="@string/henshin_glass_solid" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:clipChildren="false"
+        android:orientation="horizontal">
+
+        <org.lineageos.setupwizard.henshin.HenshinPaceCard
+            android:id="@+id/henshin_pace_fast"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <org.lineageos.setupwizard.henshin.HenshinPaceCard
+            android:id="@+id/henshin_pace_own"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <org.lineageos.setupwizard.henshin.HenshinCard
+        android:id="@+id/henshin_pace_parts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_pace_look"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_pace_sky"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_pace_navigation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </org.lineageos.setupwizard.henshin.HenshinCard>
+
+    <TextView
+        android:id="@+id/henshin_pace_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/henshin_pace_note" />
+
+    <org.lineageos.setupwizard.henshin.HenshinCard
+        android:id="@+id/henshin_pace_more"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_pace_backup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_pace_metrics"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </org.lineageos.setupwizard.henshin.HenshinCard>
+</LinearLayout>

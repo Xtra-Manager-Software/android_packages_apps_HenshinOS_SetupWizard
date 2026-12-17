@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <org.lineageos.setupwizard.henshin.HenshinRevealLayout
+        android:id="@+id/henshin_reveal"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <org.lineageos.setupwizard.henshin.HenshinSkyView
+            android:id="@+id/henshin_sky"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <FrameLayout
+            android:id="@+id/henshin_frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Where the mark was on the page before. -->
+            <Space
+                android:id="@+id/henshin_mark_target"
+                android:layout_width="@dimen/henshin_mark_width"
+                android:layout_height="@dimen/henshin_mark_height"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="@dimen/henshin_mark_top" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipChildren="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <!-- "Henshin", the transformation. The title below says what it is about. -->
+                <TextView
+                    android:id="@+id/henshin_word"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="190dp"
+                    android:fontFamily="sans-serif-light"
+                    android:importantForAccessibility="no"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.3"
+                    android:paddingStart="10dp"
+                    android:text="@string/henshin_word"
+                    android:textColor="#FF9CCBFF"
+                    android:textLocale="ja"
+                    android:textSize="30sp" />
+
+                <TextView
+                    android:id="@+id/henshin_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="28dp"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:text="@string/henshin_finish_title"
+                    android:textColor="#FFF2F4F8"
+                    android:textSize="27sp" />
+
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1.55" />
+
+                <TextView
+                    android:id="@+id/henshin_hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="28dp"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:text="@string/henshin_finish_hint"
+                    android:textColor="#FFDCE6F5"
+                    android:textSize="17sp" />
+
+                <Button
+                    android:id="@+id/henshin_enter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="20dp"
+                    android:background="@drawable/henshin_enter_background"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="22dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/henshin_finish_enter"
+                    android:textAllCaps="false"
+                    android:textColor="#FF9CCBFF"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- Over the others, because it travels across them. -->
+            <org.lineageos.setupwizard.henshin.HenshinMarkView
+                android:id="@+id/henshin_mark"
+                android:layout_width="318dp"
+                android:layout_height="175dp"
+                android:layout_gravity="top|center_horizontal" />
+        </FrameLayout>
+    </org.lineageos.setupwizard.henshin.HenshinRevealLayout>
+
+    <!-- On the home screen that has come through. -->
+    <TextView
+        android:id="@+id/henshin_arrived"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="28dp"
+        android:gravity="center"
+        android:shadowColor="#80000000"
+        android:shadowDy="2"
+        android:shadowRadius="18"
+        android:text="@string/henshin_arrived"
+        android:textColor="@android:color/white"
+        android:textSize="32sp"
+        android:visibility="invisible" />
+</FrameLayout>

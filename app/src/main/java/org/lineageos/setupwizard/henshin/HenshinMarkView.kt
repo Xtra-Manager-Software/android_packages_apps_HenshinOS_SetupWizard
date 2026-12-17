@@ -281,6 +281,19 @@ class HenshinMarkView(context: Context, attrs: AttributeSet? = null) : View(cont
     var progress: Float? = null
         private set
 
+    /** The light at the end of the [progress], while it follows a finger. */
+    var spark = 0f
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    fun show(progress: Float) {
+        filling?.cancel()
+        this.progress = progress
+        invalidate()
+    }
+
     /** The lines get thinner with the mark. A small one needs stronger ones. */
     var wide = 1f
 
@@ -338,7 +351,7 @@ class HenshinMarkView(context: Context, attrs: AttributeSet? = null) : View(cont
         painter.fit(canvas, width.toFloat(), height.toFloat())
         val done = progress
         val at = if (done != null) RING_START + done * 360f else angle
-        val strength = if (done != null) 0f else ((formed - .55f) / .45f).coerceIn(0f, 1f)
+        val strength = if (done != null) spark else ((formed - .55f) / .45f).coerceIn(0f, 1f)
         painter.drawRing(canvas, front = false, filled = done, wide = wide)
         painter.drawLight(canvas, front = false, at, strength, wide)
         painter.drawLetter(canvas, if (done == null) HenshinMarkPainter.sheenAt(at) else null)

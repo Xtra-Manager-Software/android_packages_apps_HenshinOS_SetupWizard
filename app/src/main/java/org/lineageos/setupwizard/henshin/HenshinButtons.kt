@@ -24,7 +24,7 @@ import android.widget.RadioButton
 import androidx.core.graphics.ColorUtils
 
 /** Sinks a little under the finger. */
-private fun View.sink(pressed: Boolean) {
+internal fun View.sink(pressed: Boolean) {
     val target = if (pressed) .965f else 1f
     if (!ValueAnimator.areAnimatorsEnabled()) return
     animate()

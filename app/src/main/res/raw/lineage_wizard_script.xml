@@ -24,7 +24,7 @@
 
     <WizardAction
         id="locale"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_LOCALE;end">
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_LOCALE;end">
         <result wizard:action="network_setup" />
     </WizardAction>
 
@@ -43,12 +43,6 @@
     <WizardAction
         id="datetime"
         wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_DATETIME;end">
-        <result wizard:action="restore" />
-    </WizardAction>
-
-    <WizardAction
-        id="restore"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_RESTORE_BACKUP;end">
         <result wizard:action="location_settings" />
     </WizardAction>
 
@@ -67,12 +61,6 @@
     <WizardAction
         id="recovery_update"
         wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_RECOVERY_UPDATE;end">
-        <result wizard:action="lineage_settings" />
-    </WizardAction>
-
-    <WizardAction
-        id="lineage_settings"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_SETTINGS;end">
         <result wizard:action="biometric_settings" />
     </WizardAction>
 
@@ -85,23 +73,39 @@
     <WizardAction
         id="lockscreen_settings"
         wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_LOCKSCREEN_SETTINGS;end">
+        <result wizard:action="pace" />
+    </WizardAction>
+
+    <WizardAction
+        id="pace"
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_PACE;end">
+        <result
+            wizard:action="finish"
+            wizard:name="quick"
+            wizard:resultCode="101" />
         <result wizard:action="appearance" />
     </WizardAction>
 
     <WizardAction
         id="appearance"
         wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_APPEARANCE;end">
-        <result wizard:action="navigation_settings" />
+        <result wizard:action="style" />
     </WizardAction>
 
     <WizardAction
-        id="navigation_settings"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.NAVIGATION_SETTINGS;end">
+        id="style"
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_STYLE;end">
+        <result wizard:action="navigation" />
+    </WizardAction>
+
+    <WizardAction
+        id="navigation"
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_NAVIGATION;end">
         <result wizard:action="finish" />
     </WizardAction>
 
     <WizardAction
         id="finish"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_SETUP_COMPLETE;end" />
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_FINISH;end" />
 
 </WizardScript>

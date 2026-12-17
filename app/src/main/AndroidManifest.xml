@@ -331,6 +331,34 @@
         </activity>
 
         <activity
+            android:name=".henshin.HenshinLocaleActivity"
+            android:label="@string/setup_locale"
+            android:theme="@style/Theme.Setup.Henshin"
+            android:configChanges="mcc|mnc|uiMode|fontScale|assetsPaths|locale|layoutDirection"
+            android:immersive="true"
+            android:exported="true"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="org.lineageos.setupwizard.HENSHIN_LOCALE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".henshin.HenshinPaceActivity"
+            android:label="@string/henshin_pace_title"
+            android:theme="@style/Theme.Setup.Henshin"
+            android:configChanges="mcc|mnc|uiMode|fontScale|assetsPaths"
+            android:immersive="true"
+            android:exported="true"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="org.lineageos.setupwizard.HENSHIN_PACE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name=".henshin.HenshinAppearanceActivity"
             android:label="@string/henshin_appearance_title"
             android:theme="@style/Theme.Setup.Henshin"
@@ -340,6 +368,48 @@
             android:windowSoftInputMode="stateAlwaysHidden">
             <intent-filter>
                 <action android:name="org.lineageos.setupwizard.HENSHIN_APPEARANCE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".henshin.HenshinStyleActivity"
+            android:label="@string/henshin_style_title"
+            android:theme="@style/Theme.Setup.Henshin"
+            android:configChanges="mcc|mnc|uiMode|fontScale|assetsPaths"
+            android:immersive="true"
+            android:exported="true"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="org.lineageos.setupwizard.HENSHIN_STYLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".henshin.HenshinNavigationActivity"
+            android:label="@string/henshin_navigation_title"
+            android:theme="@style/Theme.Setup.Henshin"
+            android:configChanges="mcc|mnc|uiMode|fontScale|assetsPaths"
+            android:immersive="true"
+            android:exported="true"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="org.lineageos.setupwizard.HENSHIN_NAVIGATION" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".henshin.HenshinFinishActivity"
+            android:label="@string/henshin_finish_title"
+            android:theme="@style/Theme.Setup.Henshin.Finish"
+            android:configChanges="mcc|mnc|uiMode|assetsPaths"
+            android:immersive="true"
+            android:exported="true"
+            android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="org.lineageos.setupwizard.HENSHIN_FINISH" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

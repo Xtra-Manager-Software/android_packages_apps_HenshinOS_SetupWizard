@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:orientation="vertical">
+
+    <org.lineageos.setupwizard.henshin.HenshinPhoneDemoView
+        android:id="@+id/henshin_phone"
+        android:layout_width="190dp"
+        android:layout_height="306dp"
+        android:layout_gravity="center_horizontal" />
+
+    <!-- About the phone above, which only exists for eyes and fingers. -->
+    <TextView
+        android:id="@+id/henshin_nav_task"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:importantForAccessibility="no" />
+
+    <org.lineageos.setupwizard.henshin.HenshinNavTicksView
+        android:id="@+id/henshin_nav_ticks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" />
+
+    <org.lineageos.setupwizard.henshin.HenshinCard
+        android:id="@+id/henshin_nav_modes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_nav_gestures"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_nav_buttons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </org.lineageos.setupwizard.henshin.HenshinCard>
+
+    <org.lineageos.setupwizard.henshin.HenshinCard
+        android:id="@+id/henshin_nav_extras"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_nav_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <org.lineageos.setupwizard.henshin.HenshinRow
+            android:id="@+id/henshin_nav_keys"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </org.lineageos.setupwizard.henshin.HenshinCard>
+</LinearLayout>

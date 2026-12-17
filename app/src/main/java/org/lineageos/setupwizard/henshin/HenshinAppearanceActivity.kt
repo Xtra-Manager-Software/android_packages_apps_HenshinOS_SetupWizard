@@ -7,14 +7,12 @@ package org.lineageos.setupwizard.henshin
 
 import android.animation.ValueAnimator
 import android.app.UiModeManager
-import android.graphics.Outline
 import android.graphics.Rect
 import android.os.Bundle
 import android.provider.Settings
 import android.util.TypedValue
 import android.view.HapticFeedbackConstants
 import android.view.View
-import android.view.ViewOutlineProvider
 import android.widget.RadioGroup
 import android.widget.SeekBar
 import android.widget.TextView
@@ -47,7 +45,7 @@ class HenshinAppearanceActivity : HenshinPageActivity() {
     override val titleResId = R.string.henshin_appearance_title
     override val summaryResId = R.string.henshin_appearance_summary
     override val contentResId = R.layout.henshin_appearance
-    override val step = .78f
+    override val step = .72f
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,7 +59,9 @@ class HenshinAppearanceActivity : HenshinPageActivity() {
                 0,
             ) != 0
         blackness = if (black) 1f else 0f
-        roundScene()
+        roundScene(R.id.henshin_scene_frame)
+        scene.horizon = .86f
+        scene.radius = 1.15f
 
         orbit.onMove = { day ->
             paint(day)
@@ -113,19 +113,6 @@ class HenshinAppearanceActivity : HenshinPageActivity() {
             }
         )
         sample(SIZES[slider.progress])
-    }
-
-    private fun roundScene() {
-        val radius = CARD_RADIUS_DP * resources.displayMetrics.density
-        val frame = requireViewById<View>(R.id.henshin_scene_frame)
-        frame.outlineProvider =
-            object : ViewOutlineProvider() {
-                override fun getOutline(view: View, outline: Outline) =
-                    outline.setRoundRect(0, 0, view.width, view.height, radius)
-            }
-        frame.clipToOutline = true
-        scene.horizon = .86f
-        scene.radius = 1.15f
     }
 
     private fun check(day: Boolean) {

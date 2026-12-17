@@ -13,12 +13,6 @@
         <result
             wizard:name="skip"
             wizard:resultCode="1" />
-        <result wizard:action="restore" />
-    </WizardAction>
-
-    <WizardAction
-        id="restore"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_RESTORE_BACKUP;end">
         <result wizard:action="location_settings" />
     </WizardAction>
 
@@ -37,23 +31,39 @@
     <WizardAction
         id="lockscreen_settings"
         wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_LOCKSCREEN_SETTINGS;end">
+        <result wizard:action="pace" />
+    </WizardAction>
+
+    <WizardAction
+        id="pace"
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_PACE;end">
+        <result
+            wizard:action="finish"
+            wizard:name="quick"
+            wizard:resultCode="101" />
         <result wizard:action="appearance" />
     </WizardAction>
 
     <WizardAction
         id="appearance"
         wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_APPEARANCE;end">
-        <result wizard:action="navigation_settings" />
+        <result wizard:action="style" />
     </WizardAction>
 
     <WizardAction
-        id="navigation_settings"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.NAVIGATION_SETTINGS;end">
+        id="style"
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_STYLE;end">
+        <result wizard:action="navigation" />
+    </WizardAction>
+
+    <WizardAction
+        id="navigation"
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_NAVIGATION;end">
         <result wizard:action="finish" />
     </WizardAction>
 
     <WizardAction
         id="finish"
-        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.LINEAGE_SETUP_COMPLETE;end" />
+        wizard:uri="intent:#Intent;action=org.lineageos.setupwizard.HENSHIN_FINISH;end" />
 
 </WizardScript>

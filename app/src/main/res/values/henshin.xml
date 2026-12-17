@@ -29,6 +29,22 @@
         <item name="android:windowLayoutInDisplayCutoutMode">always</item>
     </style>
 
+    <!-- The home screen breaks through this one, see HenshinFinishActivity. -->
+    <style name="Theme.Setup.Henshin.Finish" parent="Theme.Setup.Henshin.Night">
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <!-- A list that rises over a page, see HenshinSheet. -->
+    <style name="Theme.Setup.Henshin.Sheet">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+    </style>
+
     <!-- The same as in HenshinPalette. -->
     <color name="henshin_night">#06070A</color>
     <color name="henshin_ground">#F4F7FC</color>
@@ -51,4 +67,71 @@
     <string name="henshin_size_letter" translatable="false">A</string>
     <string name="henshin_sample_title">Good morning</string>
     <string name="henshin_sample_text">This is how texts look in your apps. Make them as large as you like.</string>
+
+    <!-- The names of the wallpapers -->
+    <string name="henshin_wallpaper_horizon">Horizon</string>
+    <string name="henshin_wallpaper_dawn">Dawn</string>
+    <string name="henshin_wallpaper_orbit">Orbit</string>
+    <string name="henshin_wallpaper_flow">Flow</string>
+    <string name="henshin_wallpaper_noon">Noon</string>
+    <string name="henshin_wallpaper_current">Your wallpaper</string>
+
+    <string name="henshin_style_title">Glass and wallpaper</string>
+    <string name="henshin_style_summary">Choose your sky, then move the glass over it.</string>
+    <string name="henshin_wallpaper">Wallpaper</string>
+    <string name="henshin_glass_label">Glass in Settings</string>
+    <string name="henshin_glass_clear">Clear</string>
+    <string name="henshin_glass_solid">Solid</string>
+    <string name="henshin_pane_name">Settings</string>
+    <!-- On the pane of glass, %s is a percentage -->
+    <string name="henshin_pane_note">Glass %s</string>
+    <string name="henshin_pace_title">Quick or your own way</string>
+    <string name="henshin_pace_summary">Both can be changed at any time in Settings.</string>
+    <string name="henshin_pace_fast">Quick</string>
+    <string name="henshin_pace_fast_note">The look of HenshinOS, ready in one step</string>
+    <string name="henshin_pace_own">My own way</string>
+    <string name="henshin_pace_own_note">Three short pages to try things out</string>
+    <string name="henshin_pace_look">Day or night</string>
+    <string name="henshin_pace_look_fast">Dark, with the text size as it is</string>
+    <string name="henshin_pace_look_own">Choose the theme and the text size</string>
+    <string name="henshin_pace_kept">As in your backup</string>
+    <!-- %s is the name of a wallpaper -->
+    <string name="henshin_pace_sky_fast">%s, glass at 50%%</string>
+    <string name="henshin_pace_sky_own">Choose a sky and how clear the glass is</string>
+    <string name="henshin_pace_navigation_own">Try both on a small phone first</string>
+    <string name="henshin_pace_note">Neither choice changes your location settings.</string>
+    <string name="henshin_backup">Restore a Seedvault backup</string>
+    <string name="henshin_backup_note">If you have one from another phone</string>
+    <string name="henshin_backup_done">Done</string>
+    <string name="henshin_metrics">Anonymous statistics</string>
+    <!-- %s is LineageOS -->
+    <string name="henshin_metrics_note">Tells %s about the device model and the version</string>
+
+    <string name="henshin_navigation_title">Getting around</string>
+    <string name="henshin_navigation_summary">Try it right here on the small phone.</string>
+    <string name="henshin_gestures">Gestures</string>
+    <string name="henshin_gestures_note">Swipe from the edges of the display</string>
+    <string name="henshin_buttons">Three buttons</string>
+    <string name="henshin_buttons_note">Back, home and recents, always visible</string>
+    <string name="henshin_nav_hint">Gesture line</string>
+    <string name="henshin_nav_hint_note">Shows where to swipe up</string>
+    <string name="henshin_nav_keys">Navigation on the display</string>
+    <string name="henshin_nav_keys_note">Turns off the keys below the display</string>
+    <string name="henshin_nav_home">Home</string>
+    <string name="henshin_nav_recents">Recents</string>
+    <string name="henshin_nav_open">Tap an app to open it</string>
+    <string name="henshin_nav_home_swipe">Swipe up from the lower edge</string>
+    <string name="henshin_nav_recents_swipe">Swipe up, then hold for a moment</string>
+    <string name="henshin_nav_back_swipe">Swipe inwards from the left or right edge</string>
+    <string name="henshin_nav_home_key">Tap the circle to go home</string>
+    <string name="henshin_nav_recents_key">Tap the square for recent apps</string>
+    <string name="henshin_nav_back_key">Tap the triangle to go back</string>
+    <string name="henshin_nav_all">You know them all</string>
+
+    <!-- "Henshin" in Japanese, the same in every language -->
+    <string name="henshin_word" translatable="false">変身</string>
+    <string name="henshin_finish_title">Ready to transform</string>
+    <string name="henshin_finish_hint">Touch and hold anywhere</string>
+    <string name="henshin_finish_enter">Go straight in</string>
+    <string name="henshin_arrived">Welcome</string>
 </resources>

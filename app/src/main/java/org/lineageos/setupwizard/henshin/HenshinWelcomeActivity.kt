@@ -24,6 +24,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.sin
 import org.lineageos.setupwizard.ACTION_EMERGENCY_DIAL
@@ -38,7 +39,9 @@ import org.lineageos.setupwizard.util.SetupWizardUtils
  * page has it.
  */
 class HenshinWelcomeActivity : SubBaseActivity() {
-    private class Greeting(val tag: String, val hello: String, val hint: String)
+    private class Greeting(val tag: String, val hello: String, val hint: String) {
+        val language = if (tag == "zh") "zh-Hans" else Locale(tag).toLanguageTag()
+    }
 
     private val handler = Handler(Looper.getMainLooper())
     private val pull by lazy { requireViewById<HenshinPullLayout>(R.id.henshin_pull) }
@@ -281,6 +284,8 @@ class HenshinWelcomeActivity : SubBaseActivity() {
         if (leaving) return
         leaving = true
         rest()
+        // Whoever begins at a greeting probably understands it.
+        HenshinLocaleActivity.heard = greetings[current].language
         onNextPressed()
     }
 

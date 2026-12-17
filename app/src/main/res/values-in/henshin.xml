@@ -20,4 +20,66 @@
     <string name="henshin_text_size">Ukuran teks</string>
     <string name="henshin_sample_title">Selamat pagi</string>
     <string name="henshin_sample_text">Beginilah tampilan teks di aplikasi Anda. Besarkan sampai nyaman dibaca.</string>
+
+    <!-- Nama latar -->
+    <string name="henshin_wallpaper_horizon">Cakrawala</string>
+    <string name="henshin_wallpaper_dawn">Fajar</string>
+    <string name="henshin_wallpaper_orbit">Orbit</string>
+    <string name="henshin_wallpaper_flow">Arus</string>
+    <string name="henshin_wallpaper_noon">Siang</string>
+    <string name="henshin_wallpaper_current">Latar Anda</string>
+
+    <string name="henshin_style_title">Kaca dan latar</string>
+    <string name="henshin_style_summary">Pilih langit Anda, lalu geser kacanya.</string>
+    <string name="henshin_wallpaper">Latar</string>
+    <string name="henshin_glass_label">Kaca di Setelan</string>
+    <string name="henshin_glass_clear">Jernih</string>
+    <string name="henshin_glass_solid">Buram</string>
+    <string name="henshin_pane_name">Setelan</string>
+    <string name="henshin_pane_note">Kaca %s</string>
+    <string name="henshin_pace_title">Cepat atau atur sendiri</string>
+    <string name="henshin_pace_summary">Keduanya bisa diubah kapan saja di Setelan.</string>
+    <string name="henshin_pace_fast">Cepat</string>
+    <string name="henshin_pace_fast_note">Tampilan khas HenshinOS, siap dalam satu langkah</string>
+    <string name="henshin_pace_own">Atur sendiri</string>
+    <string name="henshin_pace_own_note">Tiga halaman singkat untuk mencoba-coba</string>
+    <string name="henshin_pace_look">Siang atau malam</string>
+    <string name="henshin_pace_look_fast">Gelap, ukuran teks tetap seperti sekarang</string>
+    <string name="henshin_pace_look_own">Pilih tema dan ukuran teks</string>
+    <string name="henshin_pace_kept">Sesuai cadangan Anda</string>
+    <string name="henshin_pace_sky_fast">%s, kaca 50%%</string>
+    <string name="henshin_pace_sky_own">Pilih langit dan kejernihan kaca</string>
+    <string name="henshin_pace_navigation_own">Coba keduanya dulu di ponsel mini</string>
+    <string name="henshin_pace_note">Kedua pilihan tidak mengubah setelan lokasi.</string>
+    <string name="henshin_backup">Pulihkan cadangan Seedvault</string>
+    <string name="henshin_backup_note">Jika Anda punya dari ponsel lain</string>
+    <string name="henshin_backup_done">Selesai</string>
+    <string name="henshin_metrics">Statistik anonim</string>
+    <string name="henshin_metrics_note">Mengirim model perangkat dan versi ke %s</string>
+
+    <string name="henshin_navigation_title">Cara berpindah</string>
+    <string name="henshin_navigation_summary">Coba langsung di ponsel mini ini.</string>
+    <string name="henshin_gestures">Gestur</string>
+    <string name="henshin_gestures_note">Geser dari tepi layar</string>
+    <string name="henshin_buttons">Tiga tombol</string>
+    <string name="henshin_buttons_note">Kembali, beranda, dan terbaru selalu terlihat</string>
+    <string name="henshin_nav_hint">Garis gestur</string>
+    <string name="henshin_nav_hint_note">Menunjukkan tempat mulai menggeser</string>
+    <string name="henshin_nav_keys">Navigasi di layar</string>
+    <string name="henshin_nav_keys_note">Mematikan tombol di bawah layar</string>
+    <string name="henshin_nav_home">Beranda</string>
+    <string name="henshin_nav_recents">Terbaru</string>
+    <string name="henshin_nav_open">Ketuk satu aplikasi untuk membukanya</string>
+    <string name="henshin_nav_home_swipe">Geser ke atas dari tepi bawah</string>
+    <string name="henshin_nav_recents_swipe">Geser ke atas, lalu tahan sebentar</string>
+    <string name="henshin_nav_back_swipe">Geser ke dalam dari tepi kiri atau kanan</string>
+    <string name="henshin_nav_home_key">Ketuk lingkaran untuk ke beranda</string>
+    <string name="henshin_nav_recents_key">Ketuk kotak untuk aplikasi terbaru</string>
+    <string name="henshin_nav_back_key">Ketuk segitiga untuk kembali</string>
+    <string name="henshin_nav_all">Anda sudah menguasai semuanya</string>
+
+    <string name="henshin_finish_title">Siap berubah</string>
+    <string name="henshin_finish_hint">Sentuh dan tahan di mana saja</string>
+    <string name="henshin_finish_enter">Langsung masuk</string>
+    <string name="henshin_arrived">Selamat datang</string>
 </resources>
